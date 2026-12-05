@@ -1,36 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174c61">
-  <title>Технические работы · Метабалика</title>
-  <link rel="icon" href="/favicon.png">
-  <style>
-    @font-face{font-family:Onest;src:url('/assets/assets/fonts/Onest-400.ttf') format('truetype');font-display:swap}
-    @font-face{font-family:Onest;src:url('/assets/assets/fonts/Onest-700.ttf') format('truetype');font-weight:700;font-display:swap}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100svh;display:grid;align-items:center;padding:clamp(24px,7vw,104px);color:white;font-family:Onest,system-ui,sans-serif;background:transparent}
-    body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,49,65,.97) 0%,rgba(16,59,77,.82) 48%,rgba(25,86,108,.28) 100%),url('/assets/assets/images/splash.jpg') 58% center/cover}
-    html{background:#174c61}
-    main{max-width:640px}
-    .brand{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700}
-    img{width:52px;height:52px;border-radius:16px}
-    h1{font-size:clamp(38px,7vw,76px);letter-spacing:-.055em;line-height:1.03;margin:38px 0 16px}
-    p{font-size:clamp(17px,2.3vw,22px);line-height:1.55;color:#e2f1f6;max-width:510px;margin:0 0 28px}
-    button{border:0;border-radius:999px;background:white;color:#17566a;padding:14px 24px;min-height:48px;font:700 16px Onest,system-ui;cursor:pointer}
-    .tech{display:inline-flex;align-items:center;min-height:48px;margin:8px 0 0 12px;padding:12px 22px;border:1px solid #e2f1f6;border-radius:999px;color:white;text-decoration:none;font-weight:700}
-    .tech:focus-visible,button:focus-visible{outline:3px solid #8fcbda;outline-offset:4px}
-    @media(max-width:620px){body{align-items:end;padding-bottom:clamp(42px,12vh,96px)}body::before{background:linear-gradient(0deg,#123f53 12%,rgba(18,63,83,.88) 42%,rgba(24,75,96,.25) 100%),url('/assets/assets/images/splash.jpg') 56% center/cover}}
-  </style>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Метабалика">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Метабалика — дневник диабета 2 типа: сахар, питание, препараты</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- SEO и превью ссылок (Telegram, VK, WhatsApp, поисковики) -->
+  <meta name="description" content="Бесплатный дневник при диабете 2 типа: сахар цифрами и голосом, калории и ХЕ, напоминания о таблетках и уколах, шаги и сон с часов, PDF-отчёт для врача. Для Android и в браузере.">
+  <meta name="keywords" content="дневник диабета, диабет 2 типа, дневник сахара, глюкоза, хлебные единицы, ХЕ, подсчёт калорий, напоминание о таблетках, метформин, отчёт для эндокринолога">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://metabalika.ru/">
+  <meta name="theme-color" content="#1F6F85">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Метабалика">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://metabalika.ru/">
+  <meta property="og:title" content="Метабалика — дневник диабета 2 типа">
+  <meta property="og:description" content="Сахар, питание и таблетки в одном приложении. Запись голосом, подсчёт калорий и ХЕ, напоминания и понятный отчёт для врача. Бесплатно.">
+  <meta property="og:image" content="https://metabalika.ru/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Метабалика: главный экран дневника — последний сахар, план дня, вода и калории">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Метабалика — дневник диабета 2 типа">
+  <meta name="twitter:description" content="Сахар, питание и таблетки в одном приложении. Отчёт для врача в PDF. Бесплатно.">
+  <meta name="twitter:image" content="https://metabalika.ru/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Метабалика",
+    "alternateName": "Метабалика — дневник диабета",
+    "url": "https://metabalika.ru/",
+    "image": "https://metabalika.ru/og-image.png",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Android 8+, Web",
+    "inLanguage": "ru",
+    "downloadUrl": "https://www.rustore.ru/catalog/app/ru.metabalika.metabalika",
+    "installUrl": "https://www.rustore.ru/catalog/app/ru.metabalika.metabalika",
+    "sameAs": ["https://www.rustore.ru/catalog/app/ru.metabalika.metabalika"],
+    "description": "Дневник при диабете 2 типа: сахар цифрами и голосом, питание с подсчётом калорий и хлебных единиц, препараты по графику с напоминаниями, шаги, пульс и сон, PDF-отчёт для врача. Данные хранятся только на устройстве.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"},
+    "publisher": {"@type": "Organization", "name": "Метабалика", "email": "info@metabalika.ru", "url": "https://metabalika.ru/"}
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <div class="brand"><img src="/assets/assets/images/app_icon_1024.png" alt="" width="52" height="52">Метабалика</div>
-    <h1>Технические работы</h1>
-    <p>Мы обновляем «Метабалику». Веб-кабинет временно недоступен. Загляните чуть позже.</p>
-    <button type="button" onclick="location.reload()">Обновить страницу</button>
-    <a class="tech" href="https://metabalika-doctor-tech-preview.frankspruce9.chatgpt.site" rel="noreferrer">Техдоступ</a>
-  </main>
+  <noscript>
+    <h1>Метабалика — дневник диабета 2 типа</h1>
+    <p>Бесплатное приложение для людей с диабетом 2 типа: сахар, питание, препараты и активность на одном экране.</p>
+    <ul>
+      <li>Записывайте сахар цифрами или голосом — приложение подскажет, в цели ли замер.</li>
+      <li>Считайте калории, углеводы и хлебные единицы (ХЕ): выберите блюдо или надиктуйте состав.</li>
+      <li>Напоминания о таблетках и уколах — каждый день, раз в неделю или раз в месяц.</li>
+      <li>Шаги, пульс и сон с умных часов через Health Connect или вручную.</li>
+      <li>Понятный PDF-отчёт для врача за 14, 30 или 90 дней.</li>
+      <li>Кнопка «Мне плохо»: помощь при низком сахаре и вызов 103 или 112.</li>
+    </ul>
+    <p>Данные хранятся только на вашем телефоне. Не является медицинским изделием.</p>
+    <p><a href="https://www.rustore.ru/catalog/app/ru.metabalika.metabalika">Установить из RuStore</a> · <a href="https://metabalika.ru/download/metabalika.apk">Скачать APK</a> · Поддержка: <a href="mailto:info@metabalika.ru">info@metabalika.ru</a></p>
+    <p>Для работы веб-версии включите JavaScript.</p>
+  </noscript>
+
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
