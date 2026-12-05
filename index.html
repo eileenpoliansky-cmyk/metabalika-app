@@ -19,7 +19,8 @@
     h1{font-size:clamp(38px,7vw,76px);letter-spacing:-.055em;line-height:1.03;margin:38px 0 16px}
     p{font-size:clamp(17px,2.3vw,22px);line-height:1.55;color:#e2f1f6;max-width:510px;margin:0 0 28px}
     button{border:0;border-radius:999px;background:white;color:#17566a;padding:14px 24px;min-height:48px;font:700 16px Onest,system-ui;cursor:pointer}
-    button:focus-visible{outline:3px solid #8fcbda;outline-offset:4px}
+    .tech{display:inline-flex;align-items:center;min-height:48px;margin:8px 0 0 12px;padding:12px 22px;border:1px solid #e2f1f6;border-radius:999px;color:white;text-decoration:none;font-weight:700}
+    .tech:focus-visible,button:focus-visible{outline:3px solid #8fcbda;outline-offset:4px}
     @media(max-width:620px){body{align-items:end;padding-bottom:clamp(42px,12vh,96px)}body::before{background:linear-gradient(0deg,#123f53 12%,rgba(18,63,83,.88) 42%,rgba(24,75,96,.25) 100%),url('/assets/assets/images/splash.jpg') 56% center/cover}}
   </style>
 </head>
@@ -29,6 +30,7 @@
     <h1>Технические работы</h1>
     <p>Мы обновляем «Метабалику». Веб-кабинет временно недоступен. Загляните чуть позже.</p>
     <button type="button" onclick="location.reload()">Обновить страницу</button>
+    <a class="tech" href="https://metabalika-doctor-tech-preview.frankspruce9.chatgpt.site" rel="noreferrer">Техдоступ</a>
   </main>
 </body>
 </html>
